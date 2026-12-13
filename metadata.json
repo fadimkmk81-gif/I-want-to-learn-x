@@ -1,0 +1,8 @@
+{
+  "name": "Alimni",
+  "description": "Multilingual private study and inclusive teaching studio across all educational stages and sectors in Arabic, Hebrew, English, and French, featuring audio read-aloud and a dedicated Difficulty in Teaching hub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

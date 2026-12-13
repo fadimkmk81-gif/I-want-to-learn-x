@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: 'Outfit', 'IBM Plex Sans Arabic', 'IBM Plex Sans Hebrew', system-ui, sans-serif;
+    --font-body: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', 'IBM Plex Sans Hebrew', system-ui, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --surface-canvas: #F8FAFC;
+    --surface-card: #FFFFFF;
+    --surface-subtle: #F1F5F9;
+    --border-hairline: #E2E8F0;
+    --text-primary: #0F172A;
+    --text-secondary: #475569;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+  }
+
+  html[data-calm-tint="true"] {
+    --surface-canvas: #F6F1E7;
+    --surface-card: #FDFBF7;
+    --surface-subtle: #EDE6D8;
+    --border-hairline: #DFD5C3;
+    --text-primary: #1C1917;
+    --text-secondary: #44403C;
+  }
+
+  body {
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1), color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Dyslexia & Reading Clarity Accommodation */
+.dyslexia-prose {
+  letter-spacing: 0.045em;
+  word-spacing: 0.14em;
+  line-height: 1.95;
+}
+
+html[dir="rtl"] .dyslexia-prose {
+  letter-spacing: 0;
+  word-spacing: 0.18em;
+  line-height: 2.05;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  header, footer, nav, button, select, input[type="range"] {
+    display: none !important;
+  }
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  article, section {
+    border-color: #CBD5E1 !important;
+    box-shadow: none !important;
+  }
+}
